@@ -26,7 +26,12 @@ LINE = " ".join(BEATS)
 
 
 def gate(text):
-    """Return the text if it passes the entry gate, else raise."""
+    """Return the text if it passes the entry gate, else raise.
+
+    Revision note: the confession only works if it reads like a real
+    auto-reply, so the checks also refuse padding and double spaces --
+    a sloppy confession would give the cat away for the wrong reason.
+    """
     checks = [
         ("\n" not in text and "\r" not in text, "must be one line"),
         (1 <= len(text) <= 200, "must be 1-200 characters"),
